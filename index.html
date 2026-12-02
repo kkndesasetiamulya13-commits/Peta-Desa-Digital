@@ -321,7 +321,7 @@
     .modal-tutup:hover { background: #e2e8f0; }
     .modal-body { display: grid; gap: 24px; padding: 24px 28px 28px; }
     .bagian-modal h3 { margin-bottom: 12px; color: #0f172a; font-size: 0.95rem; font-weight: 700; }
-    .ringkasan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .ringkasan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kartu-ringkasan {
       min-height: 114px;
       padding: 15px;
@@ -354,7 +354,7 @@
     .statistik-jumlah { color: #0f172a; font-weight: 700; }
     .statistik-latar { height: 8px; overflow: hidden; border-radius: 999px; background: #e2e8f0; }
     .statistik-isi { height: 100%; border-radius: inherit; transition: width 0.25s ease; }
-    .modal-kartu-kontak { width: min(980px, 100%); }
+    .modal-kartu-kontak { width: min(720px, 100%); }
     .modal-body-kontak { display: grid; gap: 16px; padding: 20px 28px 28px; }
     .nomor-nasional {
       padding: 16px;
@@ -366,71 +366,48 @@
     .nomor-nasional-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .nomor-nasional-item {
       display: flex;
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 5px;
-      padding: 10px;
-      border: 1px solid #fee2e2;
-      border-radius: 9px;
-      background: #ffffff;
-      color: #334155;
-      font-size: 0.76rem;
-    }
-    .nomor-nasional-layanan { font-weight: 600; }
-    .nomor-nasional-angka {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .kontak-daftar { display: grid; gap: 10px; }
-    .kontak-kartu {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 16px;
-      border: 1px solid #e2e8f0;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 250px;
+      padding: 20px 16px;
+      border: 1px solid #fee2e2;
       border-radius: 12px;
       background: #ffffff;
+      color: #334155;
+      text-align: center;
     }
-    .kontak-info { min-width: 0; }
-    .kontak-nama { color: #0f172a; font-size: 0.86rem; font-weight: 700; }
-    .kontak-kategori { display: inline-block; margin: 4px 0; color: #64748b; font-size: 0.7rem; font-weight: 600; }
-    .kontak-rincian { color: #64748b; font-size: 0.72rem; line-height: 1.5; }
-    .kontak-nomor { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 6px; color: #334155; font-size: 0.74rem; }
-    .kontak-nomor i { color: #64748b; }
-    .kontak-ketiadaan { display: block; margin-top: 5px; color: #b45309; font-size: 0.7rem; }
-    .kontak-aksi { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
-    .kontak-tombol {
+    .nomor-nasional-ikon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border-radius: 14px;
+      background: #fee2e2;
+      color: #dc2626;
+      font-size: 1.2rem;
+    }
+    .nomor-nasional-layanan { color: #0f172a; font-size: 0.95rem; font-weight: 700; }
+    .nomor-nasional-keterangan { flex: 1 1 auto; color: #64748b; font-size: 0.78rem; line-height: 1.55; }
+    .nomor-nasional-panggil {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border: 0;
-      border-radius: 8px;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #dc2626;
       color: #ffffff;
-      font: 600 0.7rem 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      cursor: pointer;
     }
-    .kontak-tombol-whatsapp { background: #16a34a; }
-    .kontak-tombol-peta { background: #475569; }
-    .kontak-tombol:hover { filter: brightness(0.92); }
-    .kontak-tombol-salin {
-      padding: 5px 8px;
-      border: 1px solid #cbd5e1;
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 0.65rem;
-    }
-    .kontak-tombol-salin:hover { background: #e2e8f0; filter: none; }
+    .nomor-nasional-panggil:hover { background: #b91c1c; }
+    .nomor-nasional-panggil:focus-visible { outline: 3px solid #991b1b; outline-offset: 3px; }
 
     @media (max-width: 768px) {
       html, body { height: 100%; min-height: 100dvh; }
@@ -464,7 +441,6 @@
       .kartu-ringkasan { min-height: 108px; padding: 12px; }
       .modal-body-kontak { gap: 12px; padding: 16px 18px 20px; }
       .nomor-nasional-grid { grid-template-columns: 1fr; }
-      .kontak-kartu { align-items: stretch; flex-direction: column; gap: 10px; padding: 12px; }
       .kontak-aksi { justify-content: flex-start; }
     }
     @media (max-width: 420px) {
@@ -558,9 +534,9 @@
         <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
         <span>Bagikan Peta</span>
       </button>
-      <button class="tombol-kontak" id="buka-kontak" type="button" title="Kontak & Darurat" aria-label="Kontak & Darurat">
+      <button class="tombol-kontak" id="buka-kontak" type="button" title="Layanan Darurat" aria-label="Layanan Darurat">
         <i class="fa-solid fa-phone-volume" aria-hidden="true"></i>
-        <span>Kontak &amp; Darurat</span>
+        <span>Layanan Darurat</span>
       </button>
       <button class="tombol-profil" id="buka-profil" type="button" title="Profil & Statistik Desa" aria-label="Profil & Statistik Desa">
         <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
@@ -601,24 +577,17 @@
               <span class="ringkasan-label">Wilayah Administratif</span>
               <strong class="ringkasan-nilai" id="nilai-administratif"></strong>
             </article>
-            <article class="kartu-ringkasan">
-              <span class="ringkasan-ikon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
-              <span class="ringkasan-label">Total Titik Terpetakan</span>
-              <strong class="ringkasan-nilai" id="nilai-lokasi"></strong>
-            </article>
           </div>
-          <p style="font-size: 0.72rem; color: #64748b; margin-top: 8px;">*Angka administratif dan batas wilayah dapat disesuaikan langsung mengikuti data monografi resmi Kantor Desa Setia Mulya.</p>
         </section>
 
         <section class="bagian-modal">
           <h3>Batas Wilayah Administratif</h3>
           <div class="batas-grid">
-            <article class="batas-item"><span class="batas-arah">Utara</span><span class="batas-nama">Desa Segarajaya &amp; Desa Pantaimakmur</span></article>
-            <article class="batas-item"><span class="batas-arah">Selatan</span><span class="batas-nama">Desa Pahlawansetia</span></article>
-            <article class="batas-item"><span class="batas-arah">Timur</span><span class="batas-nama">Desa Samudrajaya / Babelan</span></article>
-            <article class="batas-item"><span class="batas-arah">Barat</span><span class="batas-nama">Kanal Banjir Timur / Kec. Cilincing</span></article>
+            <article class="batas-item"><span class="batas-arah">Utara</span><span class="batas-nama">Desa Segera Makmur &amp; Desa Pantai Makmur</span></article>
+            <article class="batas-item"><span class="batas-arah">Selatan</span><span class="batas-nama">Desa Pusaka Rakyat &amp; Kelurahan Setia Asih</span></article>
+            <article class="batas-item"><span class="batas-arah">Timur</span><span class="batas-nama">Desa Pahlawan Setia</span></article>
+            <article class="batas-item"><span class="batas-arah">Barat</span><span class="batas-nama">Desa Pusaka Rakyat &amp; Desa Segera Makmur</span></article>
           </div>
-          <p style="font-size: 0.72rem; color: #64748b; margin-top: 8px;">*Angka administratif dan batas wilayah dapat disesuaikan langsung mengikuti data monografi resmi Kantor Desa Setia Mulya.</p>
         </section>
 
         <section class="bagian-modal">
@@ -633,35 +602,37 @@
     <section class="modal-kartu modal-kartu-kontak" role="dialog" aria-modal="true" aria-labelledby="modal-kontak-judul">
       <div class="modal-header">
         <div>
-          <p class="modal-eyebrow">LAYANAN WARGA</p>
-          <h2 id="modal-kontak-judul">Pusat Kontak &amp; Layanan Darurat Desa Setia Mulya</h2>
-          <p class="modal-subjudul">Informasi nomor telepon instansi dan kontak WhatsApp layanan warga Desa Setia Mulya</p>
+          <p class="modal-eyebrow">LAYANAN DARURAT</p>
+          <h2 id="modal-kontak-judul">Layanan Darurat Desa Setia Mulya</h2>
+          <p class="modal-subjudul">Nomor panggilan darurat cepat untuk warga Desa Setia Mulya</p>
         </div>
-        <button class="modal-tutup" id="tutup-kontak" type="button" aria-label="Tutup kontak dan layanan darurat">
+        <button class="modal-tutup" id="tutup-kontak" type="button" aria-label="Tutup layanan darurat">
           <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
       <div class="modal-body-kontak">
         <section class="nomor-nasional" aria-labelledby="judul-nomor-nasional">
-          <h3 id="judul-nomor-nasional">Nomor Darurat Nasional &amp; Kabupaten Bekasi</h3>
+          <h3 id="judul-nomor-nasional">Nomor Panggilan Darurat</h3>
           <div class="nomor-nasional-grid">
-            <div class="nomor-nasional-item">
+            <article class="nomor-nasional-item">
+              <span class="nomor-nasional-ikon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
               <span class="nomor-nasional-layanan">Polisi</span>
-              <strong class="nomor-nasional-angka">110</strong>
-            </div>
-            <div class="nomor-nasional-item">
+              <p class="nomor-nasional-keterangan">Hubungi kepolisian untuk melaporkan tindak kriminal atau meminta bantuan darurat.</p>
+              <a class="nomor-nasional-panggil" href="tel:110" aria-label="Telepon Polisi di 110"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>110</span></a>
+            </article>
+            <article class="nomor-nasional-item">
+              <span class="nomor-nasional-ikon" aria-hidden="true"><i class="fa-solid fa-truck-medical"></i></span>
               <span class="nomor-nasional-layanan">Ambulans / Kemenkes</span>
-              <strong class="nomor-nasional-angka">119</strong>
-            </div>
-            <div class="nomor-nasional-item">
+              <p class="nomor-nasional-keterangan">Minta bantuan ambulans dan layanan kegawatdaruratan medis.</p>
+              <a class="nomor-nasional-panggil" href="tel:119" aria-label="Telepon Ambulans atau Kemenkes di 119"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>119</span></a>
+            </article>
+            <article class="nomor-nasional-item">
+              <span class="nomor-nasional-ikon" aria-hidden="true"><i class="fa-solid fa-fire-extinguisher"></i></span>
               <span class="nomor-nasional-layanan">Pemadam Kebakaran</span>
-              <strong class="nomor-nasional-angka">113</strong>
-            </div>
+              <p class="nomor-nasional-keterangan">Laporkan kebakaran dan minta bantuan petugas pemadam kebakaran.</p>
+              <a class="nomor-nasional-panggil" href="tel:113" aria-label="Telepon Pemadam Kebakaran di 113"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>113</span></a>
+            </article>
           </div>
-        </section>
-        <section class="bagian-modal">
-          <h3>Kontak Instansi &amp; Layanan Warga</h3>
-          <div class="kontak-daftar" id="daftar-kontak"></div>
         </section>
       </div>
     </section>
@@ -679,7 +650,9 @@
         <select id="jenis"></select>
       </div>
       <div class="quick-filters" id="quick-filters" aria-label="Filter kategori populer"></div>
-      <div id="list"></div>
+      <div id="list">
+        <div id="list-lokal"></div>
+      </div>
       <div class="catatan">
         KKN Kelompok 13 &bull; Universitas Bhayangkara Jaya 2026
       </div>
@@ -731,7 +704,12 @@
               [106.9914575, -6.1479267],
               [106.9914455, -6.1476697],
               [106.9922841, -6.1461208],
+              [106.9957000, -6.1461000],
+              [106.9963000, -6.1453000],
+              [106.9959000, -6.1445000],
               [106.9929757, -6.1445088],
+              [106.9934000, -6.1438000],
+              [106.9941000, -6.1432000],
               [106.9936673, -6.1428968],
               [106.9942119, -6.1412217],
               [106.9947982, -6.1404057],
@@ -766,17 +744,29 @@
         }
       }]
     };
+    const gayaGlowBatas = {
+      color: '#dc2626',
+      opacity: 0.18,
+      weight: 7,
+      fill: false,
+      interactive: false,
+      lineJoin: 'round',
+      lineCap: 'round'
+    };
     const gayaBatas = {
       color: '#b91c1c',
       weight: 2.5,
-      dashArray: '6 5',
-      fillColor: '#dc2626',
-      fillOpacity: 0.07
+      dashArray: '8 6',
+      fillColor: '#ef4444',
+      fillOpacity: 0.06,
+      lineJoin: 'round',
+      lineCap: 'round'
     };
     const layerBatasDesa = L.layerGroup().addTo(map);
 
     function cariBatas() {
       layerBatasDesa.clearLayers();
+      L.geoJSON(BATAS_MANUAL, { style: gayaGlowBatas }).addTo(layerBatasDesa);
       L.geoJSON(BATAS_MANUAL, { style: gayaBatas }).addTo(layerBatasDesa);
       map.fitBounds(layerBatasDesa.getBounds(), { padding: [24, 24] });
     }
@@ -804,9 +794,9 @@
     };
 
     const PROFIL_DESA = {
-      luasWilayah: "± 3,85 km²",
-      jumlahPenduduk: "± 18.450 Jiwa",
-      wilayahAdministratif: "12 RW / 48 RT"
+      luasWilayah: "4 km²",
+      jumlahPenduduk: "13.000 Jiwa",
+      wilayahAdministratif: "4 Dusun / 22 RW / 79 RT"
     };
 
     // Tambah tempat baru: salin satu blok, isi, taruh sebelum penutup ]
@@ -826,17 +816,20 @@
       { nama: "SDN Setia Mulya 02", jenis: "Pendidikan", kriteria: "Sekolah Dasar Negeri (Pendidikan Dasar Formal)", lat: -6.1405965, lng: 106.9900825, foto: "foto/sdn-02.jpg", alamat: "VX5R+29G, Jl. Taruma Jaya No.10, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
       { nama: "SDIT Insan Mulya, TK, TPQ, Majelis Taklim", jenis: "Pendidikan", kriteria: "Pendidikan Islam Terpadu (TK, SDIT, TPQ, & Majelis Taklim)", lat: -6.1334518, lng: 106.9918182, foto: "foto/sdit-insan-mulya.jpg", alamat: "Jl. Taruma Jaya No.15, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0821-1154-1538" },
       { nama: "Yayasan Al Hayyuniyah", jenis: "Pendidikan", kriteria: "Yayasan Pendidikan & Keagamaan", lat: -6.133125, lng: 106.991175, alamat: "Jl. Taruma Jaya No.09, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Masjid Raya Harapan Mulya", jenis: "Tempat Ibadah", kriteria: "Masjid Raya / Masjid Utama Kawasan Perumahan", lat: -6.1400474, lng: 106.9939395, foto: "foto/masjid-harapan-mulya.jpg", alamat: "Jl. Efodia 5 No.009, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0812-1000-3575", jam: "Buka 24 jam" },
-      { nama: "Masjid Raya Harapan Mulya Regency", jenis: "Tempat Ibadah", kriteria: "Masjid Raya / Masjid Utama Harapan Mulya Regency", lat: -6.13315, lng: 106.99375, alamat: "VX8V+PF8 Harapan Mulya Regency, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Masjid Jami Al-Mujahidun", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Koridor Jalan Utama", lat: -6.139155, lng: 106.9906924, foto: "foto/masjid-al-mujahidun.jpg", alamat: "Jl. Taruma Jaya No.13, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0858-9429-0102", jam: "Buka 24 jam" },
-      { nama: "Masjid Jami Baytussalam", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Lingkungan Warga", lat: -6.129875, lng: 106.988275, foto: "foto/masjid-baytussalam.jpg", alamat: "VXCQ+27H, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0813-1150-0812", jam: "Buka 24 jam" },
-      { nama: "Masjid Jami Nurul Mubin", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Lingkungan Warga", lat: -6.1298, lng: 106.9946, alamat: "VXCV+3R3, Jl. Masjid Nurul Mubin, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
-      { nama: "Mushola LDII Al-Barokah Kelp.3, Desa Tarumajaya", jenis: "Tempat Ibadah", kriteria: "Mushola / Tempat Ibadah Lingkungan Perumahan", lat: -6.13515, lng: 106.995015, alamat: "Jl. Harapan Mulya Regency, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Setiap hari (06.30-22.30)" },
-      { nama: "Mushola Ar-Rasyidin", jenis: "Tempat Ibadah", kriteria: "Mushola Lingkungan Warga", lat: -6.14775, lng: 106.989825, alamat: "VX2Q+VWC, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Mushola Al-Muhajirin (RW 15)", jenis: "Tempat Ibadah", kriteria: "Mushola Lingkungan Warga (RT 01/RW 15)", lat: -6.13755, lng: 106.995315, alamat: "RT.01/15, Jl. Philia XI, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Setiap hari (04.00-21.00)" },
-      { nama: "Mushola Al-Muhajirin (Jl. Philia II)", jenis: "Tempat Ibadah", kriteria: "Mushola Lingkungan Warga (Area Jl. Philia II)", lat: -6.1363, lng: 106.9955, alamat: "VX7W+F54, Jl. Philia II, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Musholla Al-Barkah", jenis: "Tempat Ibadah", kriteria: "Mushola Tepi Jalan Utama", lat: -6.136575, lng: 106.991, alamat: "VX7R+89W, Jl. Taruma Jaya, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Mushola Rodhotul Jannah", jenis: "Tempat Ibadah", kriteria: "Mushola Lingkungan Warga", lat: -6.14375, lng: 106.991535, alamat: "Jl. Tarumajaya Raya No.76, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17211" },
+      { nama: "Yayasan Attaqwa 13 (MI, MTs)", jenis: "Pendidikan", kriteria: "Yayasan Pendidikan Islam (MI & MTs Attaqwa 13)", kataKunci: "yayasan, attaqwa 13, mi, mts, pamahan, sekolah", lat: -6.138155, lng: 106.990685, alamat: "Jl. Taruma Jaya No.14, Kp. Pamahan, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
+      { nama: "MAN 4 Bekasi (Bogasari)", jenis: "Pendidikan", kriteria: "Madrasah Aliyah Negeri 4 Bekasi", kataKunci: "man 4, bekasi, bogasari, madrasah aliyah, sma, sekolah", lat: -6.1343365, lng: 106.9949568, alamat: "Komplek Bogasari, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0813-1031-5009" },
+      { nama: "TK Al-Madinah", jenis: "Pendidikan", kriteria: "Pendidikan Anak Usia Dini (RA / TK Islam Al-Madinah)", kataKunci: "tk, ra, al madinah, paud, sekolah", lat: -6.146165, lng: 106.990915, alamat: "Jl. Taruma Jaya No.41, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
+      { nama: "TPQ Al-Wathoniyah", jenis: "Pendidikan", kriteria: "Taman Pendidikan Al-Qur'an (TPQ Al-Wathoniyah)", kataKunci: "tpq, tpa, al wathoniyah, al watoniah, mengaji, sekolah", lat: -6.146120, lng: 106.990865, alamat: "Jl. Taruma Jaya No.41, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
+      { nama: "Yayasan Bani Syam (SDIT, SMPIT)", jenis: "Pendidikan", kriteria: "Yayasan Pendidikan Islam Terpadu (SDIT & SMPIT Bani Syam)", kataKunci: "yayasan, bani syam, bani sam, sdit, smpit, sekolah", lat: -6.146073, lng: 106.990817, alamat: "VX3R+G7, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
+      { nama: "Masjid Jami Al-Mujahidun", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Pamahan", kataKunci: "masjid, al mujahidun, pamahan", lat: -6.139155, lng: 106.9906924, foto: "foto/masjid-al-mujahidun.jpg", alamat: "Kp. Pamahan, Jl. Taruma Jaya No.13, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0858-9429-0102", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Birrul Walidain", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Bogor", kataKunci: "masjid, birrul walidain, birul walidain, bogor", lat: -6.144542, lng: 106.991538, alamat: "Kp. Bogor, Jl. Taruma Jaya, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Nurul Iman", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Pamahan Bulak", kataKunci: "masjid, nurul iman, pamahan bulak", lat: -6.134572, lng: 106.991315, alamat: "Kp. Pamahan Bulak, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Nurul Mubin", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Lagoa", kataKunci: "masjid, nurul mubin, lagoa", lat: -6.1298, lng: 106.9946, alamat: "Kp. Lagoa, Jl. Masjid Nurul Mubin, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
+      { nama: "Masjid Besar Harapan Mulya", jenis: "Tempat Ibadah", kriteria: "Masjid Besar Kawasan Perumahan Harapan Mulya", kataKunci: "masjid, besar, raya, harapan mulya, pamahan", lat: -6.1400474, lng: 106.9939395, foto: "foto/masjid-harapan-mulya.jpg", alamat: "Kp. Pamahan Komplek Harapan Mulya, Jl. Efodia 5 No.009, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", telp: "0812-1000-3575", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Nurul Ihsan", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Bogor Rawa Indah", kataKunci: "masjid, nurul ihsan, nurul ihksan, bogor, rawa indah", lat: -6.143318, lng: 106.993915, alamat: "Kp. Bogor Rawa Indah, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17214", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Nurul Huda Harapan Mulya Regency", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Kawasan Harapan Mulya Regency", kataKunci: "masjid, nurul huda, harapan mulya regency, hmr, pamahan bulak", lat: -6.13315, lng: 106.99375, alamat: "Kp. Pamahan Bulak Komplek Harapan Mulya Regency, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Nurul Falah MAN 4 Bogasari", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Pamahan Bulak Komplek Bogasari", kataKunci: "masjid, nurul falah, man 4, bogasari, pamahan bulak", lat: -6.134498, lng: 106.995276, alamat: "Kp. Pamahan Bulak Komplek Bogasari (Area MAN 4 Bekasi), Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
+      { nama: "Masjid Jami Hamud Farhan Iwad Al Kholid", jenis: "Tempat Ibadah", kriteria: "Masjid Jami Wilayah Kp. Bogor Komplek Villa Mahkota", kataKunci: "masjid, hamud farhan, mahfud farhan, al kholid, villa mahkota, bogor", lat: -6.145295, lng: 106.995945, alamat: "Kp. Bogor Komplek Villa Mahkota, Jl. Villa Mahkota Indah 3, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Buka 24 jam" },
       { nama: "Prima Mart Harapan Mulya", jenis: "Toko & Layanan", kriteria: "Minimarket & Ritel Harian", lat: -6.139025, lng: 106.9926, alamat: "VX6V+927, Jl. Harapan Mulya Bulevar, Setiamulya", jam: "Setiap hari (07.00-21.00)" },
       { nama: "Indomaret Taruma Jaya Raya", jenis: "Toko & Layanan", kriteria: "Minimarket & Ritel Harian", lat: -6.141525, lng: 106.991265, alamat: "Jl. Taruma Jaya No.11 004, Setiamulya", jam: "Setiap hari (07.00-22.00)" },
       { nama: "Alfamart Tarumajaya CI21", jenis: "Toko & Layanan", kriteria: "Minimarket & Ritel Harian", lat: -6.12785, lng: 106.991665, alamat: "Area SPBU Pertamina Legoa, Jl. Taruma Jaya Raya Depan No.13, Setiamulya", jam: "Setiap hari (07.00-22.00)" },
@@ -869,9 +862,9 @@
       { nama: "Warung Kebun Kita WKK", jenis: "UMKM", kriteria: "UMKM Warung Makan & Kuliner Santai", lat: -6.13485, lng: 106.990775, alamat: "Jl. Taruma Jaya No.16C, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Senin-Jumat (08.00-21.00), Sabtu-Minggu (08.00-22.00)" },
       { nama: "Seafood Mini Jaya", jenis: "UMKM", kriteria: "UMKM Kuliner Seafood", lat: -6.13035, lng: 106.991475, alamat: "Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213", jam: "Setiap hari (11.00-23.00)" },
       { nama: "Tempat Pemakaman Umum", jenis: "Pemakaman", kriteria: "Tempat Pemakaman Umum (TPU) Desa", kataKunci: "tpu, kuburan, makam", lat: -6.1365, lng: 106.991075, foto: "foto/tpu.jpg", alamat: "VX7R+9CC, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" },
-      { nama: "Balai Warga", jenis: "Layanan Warga & RW", kriteria: "Balai Pertemuan & Layanan Sosial Warga Tingkat RW/Perumahan", kataKunci: "balai rw, aula warga, pertemuan", lat: -6.13565, lng: 106.992915, alamat: "Jl. Hortensia No.15, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" }
+      { nama: "Kantor RW", jenis: "Layanan Warga & RW", kriteria: "Kantor Sekretariat & Layanan Sosial Warga Tingkat RW/Perumahan", kataKunci: "kantor rw, balai warga, balai rw, aula warga, pertemuan", lat: -6.13565, lng: 106.992915, alamat: "Jl. Hortensia No.15, Setiamulya, Kec. Tarumajaya, Kabupaten Bekasi 17213" }
     ];
-    const listEl = document.getElementById('list');
+    const listEl = document.getElementById('list-lokal');
     const cariEl = document.getElementById('cari');
     const jenisEl = document.getElementById('jenis');
     const quickFiltersEl = document.getElementById('quick-filters');
@@ -1332,7 +1325,6 @@
     document.getElementById('nilai-luas').textContent = PROFIL_DESA.luasWilayah;
     document.getElementById('nilai-penduduk').textContent = PROFIL_DESA.jumlahPenduduk;
     document.getElementById('nilai-administratif').textContent = PROFIL_DESA.wilayahAdministratif;
-    document.getElementById('nilai-lokasi').textContent = `${tempat.length} Lokasi`;
 
     daftarStatistik.innerHTML = Object.keys(WARNA).map(jenis => {
       const jumlah = tempat.filter(t => t.jenis === jenis).length;
@@ -1378,41 +1370,6 @@
     const tombolBukaKontak = document.getElementById('buka-kontak');
     const modalKontak = document.getElementById('modal-kontak');
     const tombolTutupKontak = document.getElementById('tutup-kontak');
-    const daftarKontak = document.getElementById('daftar-kontak');
-    const layananKontak = tempat
-      .map((layanan, index) => ({ layanan, index }))
-      .filter(({ layanan }) => layanan.wa || layanan.telp || layanan.darurat);
-
-    daftarKontak.innerHTML = layananKontak.map(({ layanan, index }) => {
-      const nomorWhatsApp = layanan.wa ? layanan.wa.replace(/\D/g, '') : '';
-      const nomorTelepon = layanan.telp ? layanan.telp.replace(/[^0-9+]/g, '') : '';
-      const aksiWhatsApp = nomorWhatsApp
-        ? `<a class="kontak-tombol kontak-tombol-whatsapp" href="https://wa.me/${nomorWhatsApp}?text=Halo%20${encodeURIComponent(layanan.nama)},%20saya%20melihat%20informasi%20dari%20Peta%20Digital%20Desa%20Setia%20Mulya." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>`
-        : '';
-      const infoTelepon = nomorTelepon
-        ? `<div class="kontak-nomor"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>No. Telp: <strong>${layanan.telp}</strong></span><button class="kontak-tombol kontak-tombol-salin" type="button" data-tempat-index="${index}"><i class="fa-regular fa-copy" aria-hidden="true"></i>Salin Nomor</button></div>`
-        : '';
-      const kontakBelumTersedia = !nomorWhatsApp && !nomorTelepon
-        ? '<span class="kontak-ketiadaan">Kontak langsung belum tersedia</span>'
-        : '';
-
-      return `
-        <article class="kontak-kartu">
-          <div class="kontak-info">
-            <h4 class="kontak-nama">${layanan.nama}</h4>
-            <span class="kontak-kategori">${layanan.jenis}</span>
-            <p class="kontak-rincian">${layanan.alamat || 'Alamat belum tersedia'}<br>${layanan.jam || 'Jam operasional belum tersedia'}</p>
-            ${infoTelepon}
-            ${kontakBelumTersedia}
-          </div>
-          <div class="kontak-aksi">
-            ${aksiWhatsApp}
-            <button class="kontak-tombol kontak-tombol-peta" type="button" data-tempat-index="${index}">
-              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>Lihat di Peta
-            </button>
-          </div>
-        </article>`;
-    }).join('');
 
     function bukaModalKontak() {
       aturSheet(false);
@@ -1433,44 +1390,6 @@
     tombolTutupKontak.addEventListener('click', tutupModalKontak);
     modalKontak.addEventListener('click', event => {
       if (event.target === modalKontak) tutupModalKontak();
-    });
-    daftarKontak.addEventListener('click', async event => {
-      const tombolSalin = event.target.closest('.kontak-tombol-salin');
-      if (tombolSalin) {
-        const layanan = tempat[Number(tombolSalin.dataset.tempatIndex)];
-        if (!layanan || !layanan.telp) return;
-        if (!navigator.clipboard || !navigator.clipboard.writeText) {
-          tampilkanToast('Clipboard tidak tersedia. Silakan salin nomor telepon secara manual.');
-          return;
-        }
-
-        try {
-          await navigator.clipboard.writeText(layanan.telp);
-        } catch (error) {
-          console.error('Gagal menyalin nomor telepon', error);
-          tampilkanToast('Nomor telepon gagal disalin. Silakan salin nomor secara manual.');
-          return;
-        }
-
-        const labelAwal = tombolSalin.innerHTML;
-        tombolSalin.textContent = 'Tersalin!';
-        tampilkanToast('Nomor telepon berhasil disalin.');
-        window.setTimeout(() => {
-          if (tombolSalin.isConnected) tombolSalin.innerHTML = labelAwal;
-        }, 2000);
-        return;
-      }
-
-      const tombolLihat = event.target.closest('.kontak-tombol-peta');
-      if (!tombolLihat) return;
-
-      const layanan = tempat[Number(tombolLihat.dataset.tempatIndex)];
-      if (!layanan) return;
-
-      tutupModalKontak();
-      sorotMarker(layanan);
-      map.flyTo([layanan.lat, layanan.lng], 17, { duration: 0.8 });
-      layanan.marker.openPopup();
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && modalKontak.classList.contains('is-open')) {
