@@ -84,6 +84,43 @@
     .wrap { flex: 1; display: flex; min-height: 0; }
     #map { flex: 1; }
 
+    .welcome-overlay {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      padding: 24px; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px); opacity: 1; visibility: visible;
+      transition: opacity 420ms ease, visibility 420ms ease;
+    }
+    .welcome-overlay.is-closing { opacity: 0; visibility: hidden; pointer-events: none; }
+    .welcome-card {
+      width: min(100%, 520px); padding: clamp(24px, 6vw, 42px); border-radius: 24px;
+      background: #fff; box-shadow: 0 24px 70px rgba(15, 23, 42, .28); text-align: center;
+    }
+    .welcome-logos { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 22px; }
+    .welcome-logos img { width: auto; max-width: 100px; height: 58px; object-fit: contain; }
+    .welcome-item { opacity: 0; transform: translateY(16px); animation: welcome-fade-up 560ms cubic-bezier(.2,.7,.2,1) forwards; }
+    .welcome-item:nth-child(1) { animation-delay: 80ms; }
+    .welcome-item:nth-child(2) { animation-delay: 170ms; }
+    .welcome-item:nth-child(3) { animation-delay: 260ms; }
+    .welcome-item:nth-child(4) { animation-delay: 350ms; }
+    .welcome-item:nth-child(5) { animation-delay: 440ms; }
+    .welcome-item:nth-child(6) { animation-delay: 530ms; }
+    @keyframes welcome-fade-up { to { opacity: 1; transform: translateY(0); } }
+    .welcome-badge { display: inline-block; margin-bottom: 14px; padding: 7px 12px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: .72rem; font-weight: 700; }
+    .welcome-card h2 { color: #0f172a; font-size: clamp(1.45rem, 5vw, 2rem); line-height: 1.25; letter-spacing: -.035em; }
+    .welcome-card p { margin-top: 13px; color: #64748b; font-size: .9rem; line-height: 1.7; }
+    .welcome-start {
+      display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px;
+      margin-top: 24px; padding: 0 22px; border: 0; border-radius: 12px; background: #1d4ed8; color: #fff;
+      font: 700 .9rem 'Plus Jakarta Sans', sans-serif; cursor: pointer; box-shadow: 0 8px 18px rgba(29,78,216,.22);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .welcome-start:hover { background: #1e40af; transform: translateY(-1px); }
+    .welcome-start:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .welcome-footer { margin-top: 22px !important; color: #94a3b8 !important; font-size: .7rem !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-overlay, .welcome-item, .welcome-start { transition-duration: .01ms; animation-duration: .01ms; animation-delay: 0ms; }
+    }
+
     aside {
       width: 300px;
       border-left: 1px solid #e2e8f0;
@@ -102,6 +139,10 @@
       font-size: 0.82rem;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #1e293b;
+    }
+    input[type="search"]::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
     }
     .tools select { margin-top: 6px; }
     .search-input-wrap { position: relative; width: 100%; }
@@ -521,6 +562,20 @@
 </head>
 <body>
 
+  <div class="welcome-overlay" id="welcome-overlay" aria-hidden="false">
+    <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-logos welcome-item">
+        <img src="foto/logo-bekasi.webp" alt="Logo Kabupaten Bekasi" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lambang_Kabupaten_Bekasi.svg/250px-Lambang_Kabupaten_Bekasi.svg.png';" />
+        <img src="foto/logo-ubhara.png" alt="Logo Universitas Bhayangkara Jakarta Raya" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/id/4/45/Logo_ubhara.png';" />
+      </div>
+      <span class="welcome-badge welcome-item">Kecamatan Tarumajaya &bull; Kab. Bekasi</span>
+      <h2 class="welcome-item" id="welcome-title">Selamat Datang di Peta Digital Desa Setia Mulya</h2>
+      <p class="welcome-item">Temukan lokasi kantor desa, fasilitas kesehatan, sekolah, tempat ibadah, hingga UMKM warga dengan mudah dalam satu genggaman.</p>
+      <button class="welcome-start welcome-item" id="welcome-start" type="button">Mulai Jelajahi Peta <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+      <p class="welcome-footer welcome-item">KKN Kelompok 13 &bull; Universitas Bhayangkara Jakarta Raya 2026</p>
+    </section>
+  </div>
+
   <header>
     <div class="header-kiri">
       <img class="logo-desa" src="foto/logo-bekasi.webp" alt="Logo Kabupaten Bekasi" onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lambang_Kabupaten_Bekasi.svg/250px-Lambang_Kabupaten_Bekasi.svg.png';" />
@@ -662,7 +717,15 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const map = L.map('map').setView([-6.137, 106.991], 15);
+    const welcomeOverlay = document.getElementById('welcome-overlay');
+    const welcomeStart = document.getElementById('welcome-start');
+    const welcomeSudahDilihat = sessionStorage.getItem('welcomeSetiaMulyaSeen') === 'true';
+    if (welcomeSudahDilihat) {
+      welcomeOverlay.remove();
+    } else {
+      welcomeStart.focus({ preventScroll: true });
+    }
+    const map = L.map('map').setView([-6.137, 106.991], 13);
     const toastEl = document.getElementById('toast');
     let toastTimer;
     function tampilkanToast(pesan) {
@@ -762,13 +825,13 @@
       lineJoin: 'round',
       lineCap: 'round'
     };
-    const layerBatasDesa = L.layerGroup().addTo(map);
+    const layerBatasDesa = L.featureGroup().addTo(map);
 
     function cariBatas() {
       layerBatasDesa.clearLayers();
       L.geoJSON(BATAS_MANUAL, { style: gayaGlowBatas }).addTo(layerBatasDesa);
       L.geoJSON(BATAS_MANUAL, { style: gayaBatas }).addTo(layerBatasDesa);
-      map.fitBounds(layerBatasDesa.getBounds(), { padding: [24, 24] });
+      if (welcomeSudahDilihat) map.fitBounds(layerBatasDesa.getBounds(), { padding: [24, 24] });
     }
 
     const WARNA = {
@@ -869,29 +932,46 @@
     const jenisEl = document.getElementById('jenis');
     const quickFiltersEl = document.getElementById('quick-filters');
     const kategoriPopuler = Object.keys(WARNA);
+    let filterHanyaBuka = false;
 
     jenisEl.innerHTML = '<option value="">Semua jenis tempat</option>' +
       Object.keys(WARNA).map(j => `<option>${j}</option>`).join('');
-    const daftarChip = [['Semua', ''], ...kategoriPopuler.map(kategori => [kategori, kategori])];
+    const daftarChip = [['Semua', ''], ['Buka Sekarang', '__buka__'], ...kategoriPopuler.map(kategori => [kategori, kategori])];
     quickFiltersEl.innerHTML = daftarChip.map(([label, value]) => {
-      const jumlah = value ? tempat.filter(t => t.jenis === value).length : tempat.length;
+      const jumlah = value === '__buka__'
+        ? tempat.filter(t => cekStatusBuka(t.jam)).length
+        : value ? tempat.filter(t => t.jenis === value).length : tempat.length;
       return `<button class="filter-chip" type="button" data-filter="${value}" aria-pressed="${value === ''}"><span>${label}</span><span class="filter-count">${jumlah}</span></button>`;
     }).join('');
 
     function sinkronkanChip() {
       quickFiltersEl.querySelectorAll('.filter-chip').forEach(chip => {
-        chip.setAttribute('aria-pressed', String(chip.dataset.filter === jenisEl.value));
+        const aktif = chip.dataset.filter === '__buka__'
+          ? filterHanyaBuka
+          : !filterHanyaBuka && chip.dataset.filter === jenisEl.value;
+        chip.setAttribute('aria-pressed', String(aktif));
       });
     }
+
+    function sinkronkanJumlahChipBuka() {
+      const chipBuka = quickFiltersEl.querySelector('[data-filter="__buka__"] .filter-count');
+      if (chipBuka) chipBuka.textContent = tempat.filter(t => cekStatusBuka(t.jam)).length;
+    }
+
     quickFiltersEl.addEventListener('click', event => {
       const chip = event.target.closest('.filter-chip');
       if (!chip) return;
-      jenisEl.value = chip.dataset.filter;
+      cariEl.value = '';
+      clearSearchButton.hidden = true;
+      searchWrapEl.classList.remove('has-query');
+      filterHanyaBuka = chip.dataset.filter === '__buka__';
+      jenisEl.value = filterHanyaBuka ? '' : chip.dataset.filter;
       sinkronkanChip();
       tampilkan();
       aturSheet(true);
     });
     jenisEl.addEventListener('change', () => {
+      filterHanyaBuka = false;
       sinkronkanChip();
       tampilkan();
       aturSheet(true);
@@ -900,6 +980,8 @@
     let tombolGPS;
     let markerTerpilih = null;
     let posisiPenggunaAktif = null;
+    let lingkaranAkurasi = null;
+    let markerPengguna = null;
 
     function cekStatusBuka(jamStr) {
       if (!jamStr) return false;
@@ -1127,6 +1209,27 @@
     };
     kontrolGPS.addTo(map);
 
+    const kontrolTampilanAwal = L.control({ position: 'topleft' });
+    kontrolTampilanAwal.onAdd = () => {
+      const container = L.DomUtil.create('div', 'gps-control');
+      const tombolReset = L.DomUtil.create('button', 'gps-control-button', container);
+      tombolReset.type = 'button';
+      tombolReset.innerHTML = '<i class="fa-solid fa-house" aria-hidden="true"></i><span>Wilayah Desa</span>';
+      tombolReset.title = 'Tampilan Awal Desa';
+      tombolReset.setAttribute('aria-label', 'Tampilan Awal Desa: Wilayah Desa');
+      tombolReset.style.minHeight = '44px';
+      L.DomEvent.disableClickPropagation(container);
+      L.DomEvent.disableScrollPropagation(container);
+      L.DomEvent.on(tombolReset, 'click', () => {
+        bersihkanSorotanMarker();
+        map.closePopup();
+        map.flyToBounds(layerBatasDesa.getBounds(), { padding: [24, 24], duration: 1 });
+        tampilkanToast('Tampilan kembali ke wilayah Desa Setia Mulya.');
+      });
+      return container;
+    };
+    kontrolTampilanAwal.addTo(map);
+
     function tampilkan() {
       const kata = cariEl.value.trim().toLocaleLowerCase('id-ID').split(/\s+/).filter(Boolean);
       const jenis = jenisEl.value;
@@ -1134,7 +1237,9 @@
       const cocok = tempat.filter(t => {
         const indeks = [t.nama, t.jenis, t.kriteria, t.alamat, t.kataKunci]
           .filter(Boolean).join(' ').toLocaleLowerCase('id-ID');
-        return (!jenis || jenis === t.jenis) && kata.every(token => indeks.includes(token));
+        return (!jenis || jenis === t.jenis) &&
+          (!filterHanyaBuka || cekStatusBuka(t.jam)) &&
+          kata.every(token => indeks.includes(token));
       });
       if (markerTerpilih && !cocok.includes(markerTerpilih)) bersihkanSorotanMarker();
       tempat.forEach(t => {
@@ -1198,6 +1303,11 @@
 
     function sinkronkanPencarian() {
       const adaKata = Boolean(cariEl.value.trim());
+      if (adaKata) {
+        jenisEl.value = '';
+        filterHanyaBuka = false;
+        sinkronkanChip();
+      }
       clearSearchButton.hidden = !adaKata;
       searchWrapEl.classList.toggle('has-query', adaKata);
       tampilkan();
@@ -1314,6 +1424,8 @@
         elemen.classList.toggle('is-closed', !buka);
         elemen.innerHTML = `<span class="status-titik" aria-hidden="true">&#9679;</span>${buka ? 'Buka' : 'Tutup'}`;
       });
+      sinkronkanJumlahChipBuka();
+      if (filterHanyaBuka) tampilkan();
     }
     window.setInterval(sinkronkanStatusOperasional, 60_000);
 
@@ -1397,6 +1509,17 @@
       }
     });
     cariBatas();
+    if (!welcomeSudahDilihat) {
+      welcomeStart.addEventListener('click', () => {
+        sessionStorage.setItem('welcomeSetiaMulyaSeen', 'true');
+        welcomeOverlay.classList.add('is-closing');
+        welcomeOverlay.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          welcomeOverlay.remove();
+          map.flyToBounds(layerBatasDesa.getBounds(), { padding: [24, 24], duration: 2.2, maxZoom: 15 });
+        }, 450);
+      }, { once: true });
+    }
   </script>
 </body>
 </html>
